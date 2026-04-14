@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <body style="font-family:Arial,sans-serif;background:#f5f7fb;margin:0;padding:16px;">
+    <div style="max-width:760px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;">
+      <h2 style="margin-top:0;">Weekly Agentic AI Research Intelligence</h2>
+      <p>Found <strong>{{ total_events }}</strong> relevant opportunities ({{ start_period }} → {{ end_period }}).</p>
+      {% for section, items in sections.items() %}
+        <h3 style="margin-top:24px;border-bottom:1px solid #eaeaea;padding-bottom:6px;">{{ section }}</h3>
+        {% if items %}
+          {% for e in items %}
+            <div style="padding:10px 0;border-bottom:1px dashed #eee;">
+              <div style="font-weight:700;">{{ e.title }}</div>
+              <div style="font-size:14px;color:#444;">{{ e.summary or 'No summary available.' }}</div>
+              <div style="font-size:13px;color:#555;margin-top:6px;">
+                Type: {{ e.event_type or 'unknown' }} · Deadline: {{ e.submission_deadline or 'unknown' }} · Event: {{ e.event_start_date or 'unknown' }}{% if e.event_end_date %} to {{ e.event_end_date }}{% endif %}
+              </div>
+              <div style="font-size:13px;color:#555;">Location/Mode: {{ e.location or 'unknown' }} / {{ e.mode or 'unknown' }}{% if e.parent_conference %} · Parent: {{ e.parent_conference }}{% endif %}</div>
+              <a href="{{ e.official_url }}" style="display:inline-block;margin-top:8px;background:#111;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;">Check it out</a>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p style="color:#777;">No items in this section this week.</p>
+        {% endif %}
+      {% endfor %}
+      <p style="margin-top:20px;color:#888;font-size:12px;">Generated at {{ generated_at }} UTC · Preferences: weekly / Sunday 18:00</p>
+    </div>
+  </body>
+</html>
